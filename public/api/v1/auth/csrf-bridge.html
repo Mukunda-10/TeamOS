@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeamOS CSRF bridge</title>
+  </head>
+  <body>
+    <script>
+      if (window.parent !== window) {
+        window.parent.postMessage(
+          { type: 'teamos:csrf-cookie', cookie: document.cookie },
+          window.location.origin,
+        )
+      }
+    </script>
+  </body>
+</html>
